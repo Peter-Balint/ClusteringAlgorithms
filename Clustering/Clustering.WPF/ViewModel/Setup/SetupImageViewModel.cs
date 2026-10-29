@@ -36,7 +36,6 @@ namespace Clustering.WPF.ViewModel
             RunCommand = new RelayCommand(RunClustering);
         }
 
-
         private void OpenImageDialog()
         {
             var dialog = new OpenFileDialog

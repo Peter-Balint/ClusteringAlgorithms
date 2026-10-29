@@ -5,6 +5,9 @@ namespace Clustering.Model.DataRepresentation
 {
     internal interface IDistanceStrategy
     {
+        /// <summary>
+        /// Returns the distance between two points as a double
+        /// </summary>
         double Distance(IDataPoint a, IDataPoint b);
     }
     internal interface ISpatialDistanceStrategy : IDistanceStrategy { }

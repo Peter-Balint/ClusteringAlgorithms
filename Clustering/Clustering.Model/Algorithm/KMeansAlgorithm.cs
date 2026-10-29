@@ -37,6 +37,10 @@ namespace Clustering.Model.Algorithm
             else _distanceStrategy = new LabDistance();
         }
 
+        /// <summary>
+        /// Runs the clustering algorithm on the provided PointCloud.
+        /// Returns the results as a StepSequence object. Cancellable by the passed CancellationToken if ran asynchronously.
+        /// </summary>
         public StepSequence Run(PointCloud pointCloud, CancellationToken ct, List<IDataPoint>? initialCenters = null)
         {
             StepSequence results = new StepSequence();
@@ -80,7 +84,6 @@ namespace Clustering.Model.Algorithm
             do
             {
                 currentStep++;
-
                 RedistributePoints(points, clusters);
                 AssignNewCenters(points, clusters, pointCloud.GetPointFactoryMethod());
 
@@ -91,6 +94,9 @@ namespace Clustering.Model.Algorithm
             return results;
         }
 
+        /// <summary>
+        /// Redistributes the data points between the clusters based on distance from the centerpoints by the current distance strategy
+        /// </summary>
         private void RedistributePoints(IDataPoint[] points, Cluster[] clusters)
         {
             double minDistance;
@@ -114,6 +120,9 @@ namespace Clustering.Model.Algorithm
             }
         }
 
+        /// <summary>
+        /// Checks for the ... of the termination condition set as a parameter
+        /// </summary>
         private bool IsTerminateConditionFullfilled(StepSequence pastSteps)
         {
             switch (_parameters.TerminateCondition)
@@ -142,6 +151,9 @@ namespace Clustering.Model.Algorithm
             }
         }
 
+        /// <summary>
+        /// Assigns new center points to the clusters based on the given data points
+        /// </summary>
         private void AssignNewCenters(IDataPoint[] points, Cluster[] clusters, Func<double[], int, IDataPoint> CreatePoint)
         {
             IDataPoint[] pointsInCluster;

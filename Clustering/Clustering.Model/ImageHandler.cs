@@ -6,7 +6,6 @@ using System.Windows.Media.Imaging;
 
 namespace Clustering.Model
 {
-    //handles the loading, conversion, and properties of the initial image, but doesn't oversee the clustering process
     public class ImageHandler
     {
         public BitmapSource? ImageSource { get; private set; }
@@ -15,6 +14,9 @@ namespace Clustering.Model
 
         public event EventHandler? InitialImageLoaded;
 
+        /// <summary>
+        /// Loads the image specified by file path as a bitmap, then converts it into a color space usable by the model, and populates the given pointcloud
+        /// </summary>
         internal void LoadImage(string filePath, PointCloud pointCloud)
         {
             BitmapImage _image = new BitmapImage();

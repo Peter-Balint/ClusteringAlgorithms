@@ -8,30 +8,24 @@ namespace Clustering.Model
     public class MainModel
     {
         private PointCloud _pointCloud;
+        private IAlgorithm _algorithm;
+        private CancellationTokenSource _tokenSource;
+        private List<IDataPoint> _handPickedInitialCenters;
+        private bool _firstParameterSet = true;
+
         public ImageHandler ImageHandler { get; }
         public ParameterSet ParameterSet { get; private set; }
         public ParameterSet? PreviousParameterSet { get; set; }
-
-        private IAlgorithm _algorithm;
-
-        private CancellationTokenSource _tokenSource;
-
         public StepSequence? Results { get; private set; }
-
-        public event EventHandler? ClusteringFinished;
-        public event EventHandler<int>? StepFinished;
-
-        public event EventHandler<IDataPoint>? PointCreated;
-        public event EventHandler<IDataPoint[]>? PointsCreated;
-        public event EventHandler<IDataPoint>? CenterCreated;
-
         public bool ResultsAvailable => Results != null;
-
-        private List<IDataPoint> _handPickedInitialCenters;
         public bool IsRunnable => ParameterSet.InitialClusterNumber != 0 && _pointCloud.PointCount > ParameterSet.InitialClusterNumber
             && (ParameterSet.ClusterInitializationMethod == ClusterInitializationMethod.RandomDataPoint || _handPickedInitialCenters.Count >= ParameterSet.InitialClusterNumber);
 
-        private bool _firstParameterSet = true;
+        public event EventHandler? ClusteringFinished;
+        public event EventHandler<int>? StepFinished;
+        public event EventHandler<IDataPoint>? PointCreated;
+        public event EventHandler<IDataPoint[]>? PointsCreated;
+        public event EventHandler<IDataPoint>? CenterCreated;
 
         public MainModel()
         {
@@ -42,6 +36,9 @@ namespace Clustering.Model
             _handPickedInitialCenters = [];
         }
 
+        /// <summary>
+        /// Creates a delegate for point creation based on the current parameters
+        /// </summary>
         private Func<double[], int, IDataPoint> CreatePointFactory()
         {
             return ParameterSet.DisplayMode switch
@@ -60,22 +57,34 @@ namespace Clustering.Model
             };
         }
 
-
+        /// <summary>
+        /// Gets all data points currently in the pointcloud
+        /// </summary>
         public IEnumerable<IDataPoint> GetAllPoints()
         {
             return _pointCloud.GetAllPoints();
         }
 
+        /// <summary>
+        /// Creates and adds a data point from double coordinates
+        /// </summary>
         public void AddPoint(double[] coordinates, int clusterId = 0)
         {
             IDataPoint point = _pointCloud.AddPoint(coordinates);
             PointCreated?.Invoke(this, point);
         }
+
+        /// <summary>
+        /// Removes a point by id
+        /// </summary>
         public void RemovePoint(int id)
         {
             _pointCloud.RemovePoint(id);
         }
 
+        /// <summary>
+        /// Clears the current pointcloud and adds a new set of data points
+        /// </summary>
         public void NewPointSet(IEnumerable<double[]> pointCoordinates)
         {
             _pointCloud.Reset();
@@ -85,19 +94,30 @@ namespace Clustering.Model
             }
             PointsCreated?.Invoke(this, _pointCloud.GetAllPoints().ToArray());
         }
+
+        /// <summary>
+        /// Reduces the new set of data points to the  desired dimension.
+        /// Clears the current pointcloud and adds a new set of data points
+        /// </summary>
         public void NewPointSetFromHigherDimension(double[][] pointCoordinates, int toDim)
         {
-            PCA.ReduceDimension(pointCoordinates, 2);
+            PCA.ReduceDimension(pointCoordinates, toDim);
             _pointCloud.Reset();
             NewPointSet(pointCoordinates);
         }
 
+        /// <summary>
+        /// Adds a new center point to the collection
+        /// </summary>
         public void AddCenter(double[] coordinates)
         {
             _handPickedInitialCenters.Add(CreatePointFactory().Invoke(coordinates, -1));
             CenterCreated?.Invoke(this, _handPickedInitialCenters.Last());
         }
 
+        /// <summary>
+        /// Adds a new set of parameters, and saves the current one as fallback
+        /// </summary>
         public void NewParameterSet()
         {
             if (_firstParameterSet)
@@ -111,6 +131,9 @@ namespace Clustering.Model
             }
         }
 
+        /// <summary>
+        /// Reinitializes components that observe breaking changes in the parameter set
+        /// </summary>
         public void Initialize()
         {
             if (ParameterSet.HasBreakingChanges(PreviousParameterSet))
@@ -122,6 +145,9 @@ namespace Clustering.Model
             }
         }
 
+        /// <summary>
+        /// Reverts the set of parameters to the previous version
+        /// </summary>
         public void RevertParameters()
         {
             if (PreviousParameterSet is null) return;
@@ -130,12 +156,18 @@ namespace Clustering.Model
             _firstParameterSet = true;
         }
 
+        /// <summary>
+        /// Runs the clustering asynchronously
+        /// </summary>
         public async void RunClustering()
         {
             Results = await Task.Run(() => _algorithm.Run(_pointCloud, _tokenSource.Token, _handPickedInitialCenters));
             ClusteringFinished?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Cancels the running clustering
+        /// </summary>
         public void StopClustering()
         {
             _tokenSource.Cancel();
@@ -143,6 +175,9 @@ namespace Clustering.Model
             _tokenSource = new CancellationTokenSource();
         }
 
+        /// <summary>
+        /// Loads image from file path
+        /// </summary>
         public void LoadImage(string filePath)
         {
             ImageHandler.LoadImage(filePath, _pointCloud);

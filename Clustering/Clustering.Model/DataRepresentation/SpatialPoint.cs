@@ -37,15 +37,10 @@ namespace Clustering.Model.DataRepresentation
         public IDataPoint DeepCopy()
         {
             double[] copiedCoordinates = new double[Dimension];
-            //can be changed to .copyTo
-            //but shouldn't be merged with GetAllCoordinates
-            //as this returns a typed variable through its interface, might be useful
             for (int i = 0; i < Dimension; i++)
             {
                 copiedCoordinates[i] = _coordinates[i];
             }
-            //with Id copied caution must be taken where the copy is used
-            //main gist: don't read to the same collection
             return new SpatialPoint(copiedCoordinates, Dimension, Id, ClusterId);
         }
     }

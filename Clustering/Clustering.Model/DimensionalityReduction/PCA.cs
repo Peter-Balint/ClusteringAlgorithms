@@ -15,6 +15,10 @@ namespace Clustering.Model.DimensionalityReduction
         {
             public float[] PCAFeatures { get; set; }
         }
+
+        /// <summary>
+        /// Runs the PCA dimensional reduction process on the given array of points, returning them transformed to the desired dimension
+        /// </summary>
         internal static void ReduceDimension(double[][] pointCoordinates, int toDim)
         {
             var mlContext = new MLContext();

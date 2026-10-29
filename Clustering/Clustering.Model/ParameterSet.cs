@@ -14,12 +14,18 @@ namespace Clustering.Model
         public int Seed { get; set; }
         public int InitialClusterNumber { get; set; }
 
+        /// <summary>
+        /// Gets the random number generator based on randomization method
+        /// </summary>
         public Random GetRandomInstance()
         {
             if (RandomizationType == RandomizationType.Random) return new Random();
             else return new Random(Seed);
         }
 
+        /// <summary>
+        /// Checks for breaking changes between current and previous parameter sets
+        /// </summary>
         public bool HasBreakingChanges(ParameterSet? previous)
         {
             if (previous == null) return true;
@@ -27,6 +33,9 @@ namespace Clustering.Model
             return false;
         }
 
+        /// <summary>
+        /// Copies the parameter set into a new instance
+        /// </summary>
         public ParameterSet Copy()
         {
             ParameterSet ps = new ParameterSet();
@@ -44,7 +53,6 @@ namespace Clustering.Model
         }
     }
 
-    //add unset and description?
     public enum DisplayMode { Spatial2D, Spatial3D, Image }
     public enum SpatialDistanceMetric { Manhattan, Euclidean, Sup }
     public enum CenterType { Mean, Medoid }

@@ -7,10 +7,10 @@ namespace Clustering.Model.DataRepresentation
 
         public IDataPoint CenterPoint;
 
-        public Cluster(int id, IDataPoint? centerPoint = null)
+        public Cluster(int id, IDataPoint centerPoint)
         {
             Id = id;
-            if (centerPoint is not null) CenterPoint = centerPoint;
+            CenterPoint = centerPoint;
         }
     }
 }

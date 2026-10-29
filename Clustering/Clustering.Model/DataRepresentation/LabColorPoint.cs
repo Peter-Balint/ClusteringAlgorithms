@@ -9,7 +9,6 @@ namespace Clustering.Model.DataRepresentation
         public int ClusterId { get; set; }
 
         private LabColor _lab;
-
         public int Dimension { get { return 3; } }
 
         public LabColorPoint(double[] coordinates, int id, int clusterId = 0)
@@ -19,11 +18,15 @@ namespace Clustering.Model.DataRepresentation
             ClusterId = clusterId;
         }
 
+        /// <summary>
+        /// Gets the coordinate at the index as a double
+        /// </summary>
         /// <param name="index"> L=0,a=1,b=2 </param>
         public double GetCoordinateAt(int index)
         {
             return _lab.Vector[index];
         }
+
         public double[] GetAllCoordinates()
         {
             return _lab.Vector;
