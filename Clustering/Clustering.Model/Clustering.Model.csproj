@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Clustering.Model.Tests" />
     <PackageReference Include="Colourful" Version="3.2.0" />
     <PackageReference Include="Microsoft.ML" Version="5.0.1" />
   </ItemGroup>
