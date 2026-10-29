@@ -74,9 +74,6 @@ namespace Clustering.WPF.ViewModel
                 //dependent parameters
                 OnPropertyChanged(nameof(IsIterationNumberApplicable));
                 ClearErrors(nameof(IterationNumber));
-                //maybe replace this with a method that checks for the errors the same way the setter does
-                //since just the errors getting added is what we want and the binding isn't two way
-                //find out if that works on start as well
                 if (IsIterationNumberApplicable) IterationNumberDisplay = IterationNumber.ToString();
                 OnPropertyChanged(nameof(IsMinimalDeltaApplicable));
                 ClearErrors(nameof(MinimalDelta));

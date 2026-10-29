@@ -10,9 +10,8 @@ namespace Clustering.Model.DataRepresentation
         /// </summary>
         double Distance(IDataPoint a, IDataPoint b);
     }
-    internal interface ISpatialDistanceStrategy : IDistanceStrategy { }
 
-    internal class ManhattanDistance : ISpatialDistanceStrategy
+    internal class ManhattanDistance : IDistanceStrategy
     {
         public double Distance(IDataPoint a, IDataPoint b)
         {
@@ -24,7 +23,7 @@ namespace Clustering.Model.DataRepresentation
             return distance;
         }
     }
-    internal class EuclideanDistance : ISpatialDistanceStrategy
+    internal class EuclideanDistance : IDistanceStrategy
     {
         public double Distance(IDataPoint a, IDataPoint b)
         {
@@ -36,7 +35,7 @@ namespace Clustering.Model.DataRepresentation
             return Math.Sqrt(distance);
         }
     }
-    internal class SupDistance : ISpatialDistanceStrategy
+    internal class SupDistance : IDistanceStrategy
     {
         public double Distance(IDataPoint a, IDataPoint b)
         {

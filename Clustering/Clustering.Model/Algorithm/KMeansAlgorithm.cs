@@ -54,7 +54,6 @@ namespace Clustering.Model.Algorithm
             {
                 for (int i = 0; i < _parameters.InitialClusterNumber; i++)
                 {
-                    //can try to check if chosen points are different by value as well, not just different instances of the same point in space or color
                     int index = rand.Next(pointIds.Length);
                     while (centerIds.Contains(pointIds[index]))
                     {
@@ -105,15 +104,15 @@ namespace Clustering.Model.Algorithm
 
             foreach (IDataPoint point in points)
             {
-                minDistance = double.MaxValue;
-                closestCluster = null!;
-                foreach (Cluster cluster in clusters)
+                minDistance = _distanceStrategy.Distance(point, clusters[0].CenterPoint);
+                closestCluster = clusters[0];
+                for (int i = 0; i < clusters.Length; i++)
                 {
-                    distance = _distanceStrategy.Distance(point, cluster.CenterPoint);
+                    distance = _distanceStrategy.Distance(point, clusters[i].CenterPoint);
                     if (distance <= minDistance)
                     {
                         minDistance = distance;
-                        closestCluster = cluster;
+                        closestCluster = clusters[i];
                     }
                 }
                 point.ClusterId = closestCluster.Id;
@@ -121,7 +120,7 @@ namespace Clustering.Model.Algorithm
         }
 
         /// <summary>
-        /// Checks for the ... of the termination condition set as a parameter
+        /// Checks for completion of the termination condition set as a parameter
         /// </summary>
         private bool IsTerminateConditionFullfilled(StepSequence pastSteps)
         {
@@ -129,8 +128,7 @@ namespace Clustering.Model.Algorithm
             {
                 case TerminateCondition.IterationNumber:
                     {
-                        if (pastSteps.GetStepCount() == _parameters.IterationNumber) return true;
-                        else return false;
+                        return pastSteps.GetStepCount() == _parameters.IterationNumber;
                     }
                 case TerminateCondition.MinimalDelta:
                     {
@@ -144,8 +142,7 @@ namespace Clustering.Model.Algorithm
                             delta = _distanceStrategy.Distance(lastStepClusters[i].CenterPoint, stepBeforeClusters[i].CenterPoint);
                             if (delta > maxDelta) maxDelta = delta;
                         }
-                        if (maxDelta < _parameters.MinimalDelta) return true;
-                        else return false;
+                        return maxDelta < _parameters.MinimalDelta;
                     }
                 default: throw new Exception("Unexpected value in parameter Terminate Condition");
             }

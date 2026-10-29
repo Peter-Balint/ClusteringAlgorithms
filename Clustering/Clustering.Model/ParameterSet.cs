@@ -29,8 +29,7 @@ namespace Clustering.Model
         public bool HasBreakingChanges(ParameterSet? previous)
         {
             if (previous == null) return true;
-            if (DisplayMode != previous.DisplayMode || ClusterInitializationMethod != previous.ClusterInitializationMethod) return true;
-            return false;
+            return DisplayMode != previous.DisplayMode || ClusterInitializationMethod != previous.ClusterInitializationMethod;
         }
 
         /// <summary>

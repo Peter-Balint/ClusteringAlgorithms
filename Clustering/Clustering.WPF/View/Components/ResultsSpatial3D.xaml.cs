@@ -82,34 +82,22 @@ namespace Clustering.WPF.View.Components
         private void StepBackButton_Click(object? sender, RoutedEventArgs e)
         {
             if (_currentStep <= 0) return;
-            SphereVisual3D[] currentSpheres = _stepSpheres.ElementAt(_currentStep);
-            foreach (var sphere in currentSpheres)
-            {
-                Viewport.Children.Remove(sphere);
-            }
-            CubeVisual3D[] currentCenters = _stepCenters.ElementAt(_currentStep);
-            foreach (var cube in currentCenters)
-            {
-                Viewport.Children.Remove(cube);
-            }
-
+            RemoveCurrentElements();
             _currentStep--;
-            currentSpheres = _stepSpheres.ElementAt(_currentStep);
-            foreach (var sphere in currentSpheres)
-            {
-                Viewport.Children.Add(sphere);
-            }
-            currentCenters = _stepCenters.ElementAt(_currentStep);
-            foreach (var cube in currentCenters)
-            {
-                Viewport.Children.Add(cube);
-            }
-
+            AddCurrentElements();
             CurrentStepTextBlock.Text = $"Current step: {_currentStep}";
         }
         private void StepForwardButton_Click(Object? sender, RoutedEventArgs e)
         {
             if (_currentStep >= _stepCount - 1) return;
+            RemoveCurrentElements();
+            _currentStep++;
+            AddCurrentElements();
+            CurrentStepTextBlock.Text = $"Current step: {_currentStep}";
+        }
+
+        private void RemoveCurrentElements()
+        {
             SphereVisual3D[] currentSpheres = _stepSpheres.ElementAt(_currentStep);
             foreach (var sphere in currentSpheres)
             {
@@ -120,20 +108,19 @@ namespace Clustering.WPF.View.Components
             {
                 Viewport.Children.Remove(cube);
             }
-
-            _currentStep++;
-            currentSpheres = _stepSpheres.ElementAt(_currentStep);
+        }
+        private void AddCurrentElements()
+        {
+            SphereVisual3D[] currentSpheres = _stepSpheres.ElementAt(_currentStep);
             foreach (var sphere in currentSpheres)
             {
                 Viewport.Children.Add(sphere);
             }
-            currentCenters = _stepCenters.ElementAt(_currentStep);
+            CubeVisual3D[] currentCenters = _stepCenters.ElementAt(_currentStep);
             foreach (var cube in currentCenters)
             {
                 Viewport.Children.Add(cube);
             }
-
-            CurrentStepTextBlock.Text = $"Current step: {_currentStep}";
         }
 
         private Color GetColorFromId(int id)
