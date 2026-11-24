@@ -89,7 +89,6 @@ namespace Clustering.Model.Algorithm
                 results.SaveStepCopy(points, clusters);
                 StepFinished?.Invoke(this, currentStep);
             } while (!IsTerminateConditionFullfilled(results) && !ct.IsCancellationRequested);
-
             return results;
         }
 
@@ -106,7 +105,7 @@ namespace Clustering.Model.Algorithm
             {
                 minDistance = _distanceStrategy.Distance(point, clusters[0].CenterPoint);
                 closestCluster = clusters[0];
-                for (int i = 0; i < clusters.Length; i++)
+                for (int i = 1; i < clusters.Length; i++)
                 {
                     distance = _distanceStrategy.Distance(point, clusters[i].CenterPoint);
                     if (distance <= minDistance)
@@ -176,7 +175,6 @@ namespace Clustering.Model.Algorithm
                 }
                 else if (_parameters.CenterType == CenterType.Medoid)
                 {
-                    //what happens if cluster is empty? for now not possible, but could become problematic later
                     IDataPoint centerMean = CreatePoint(centerCoordinates, -1);
                     IDataPoint bestRepresentative = pointsInCluster[0];
                     double minDistance = _distanceStrategy.Distance(bestRepresentative, centerMean);

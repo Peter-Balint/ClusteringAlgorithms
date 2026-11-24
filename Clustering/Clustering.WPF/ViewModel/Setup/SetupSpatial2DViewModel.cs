@@ -180,7 +180,6 @@ namespace Clustering.WPF.ViewModel
             if (SelectedPoint is not null)
             {
                 _mainModel.RemovePoint(SelectedPoint!.Id);
-                //flow isn't the same as in creation, is it alright? or rather is it justified?
                 Points.Remove(SelectedPoint);
                 SelectedPoint.PointClicked -= OnPointClicked;
                 SelectedPoint = null;
@@ -236,7 +235,6 @@ namespace Clustering.WPF.ViewModel
         {
             var pointsFromFile = PointsLoader.Load(2);
             if (pointsFromFile.Count == 0) return;
-            //do I need to unsubscribe from the events of points?
             Points.Clear();
             if (pointsFromFile.First().Length > 2)
             {
@@ -250,7 +248,7 @@ namespace Clustering.WPF.ViewModel
 
         private void RunClustering()
         {
-            _mainModel.RunClustering();
+            _ = _mainModel.RunClustering();
             _progressNavigationService.Navigate();
         }
     }

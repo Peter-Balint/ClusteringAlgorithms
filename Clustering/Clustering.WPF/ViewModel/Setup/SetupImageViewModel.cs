@@ -60,7 +60,7 @@ namespace Clustering.WPF.ViewModel
 
         private void RunClustering()
         {
-            _mainModel.RunClustering();
+            _ = _mainModel.RunClustering();
             _progressNavigationService.Navigate();
         }
     }

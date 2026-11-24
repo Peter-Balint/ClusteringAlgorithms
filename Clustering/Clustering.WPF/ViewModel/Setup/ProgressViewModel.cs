@@ -21,15 +21,20 @@ namespace Clustering.WPF.ViewModel
         {
             _mainModel = model;
             _mainModel.StepFinished += OnStepFinished;
-            //on really fast clusterings can the event try to fire and fizzle before this constructor?
-            _mainModel.ClusteringFinished += OnClusteringFinished;
+
+            if (_mainModel.ResultsAvailable)
+            {
+                OnClusteringFinished(_mainModel, EventArgs.Empty);
+            }
+            else
+            {
+                _mainModel.ClusteringFinished += OnClusteringFinished;
+            }
 
             FinishCommand = new RelayCommand(() => _mainModel.StopClustering());
 
             _resultsNavigationService = resultsNavigationService;
             NavigateToResultsCommand = new RelayCommand(() => _resultsNavigationService.Navigate());
-            //two buttons and commands: one to stop after current step
-            //one to go to the results page, whether the process was finished naturally or prompted to
         }
 
         private void OnStepFinished(object? sender, int finishedStep)

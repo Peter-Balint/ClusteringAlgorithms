@@ -159,7 +159,7 @@ namespace Clustering.Model
         /// <summary>
         /// Runs the clustering asynchronously
         /// </summary>
-        public async void RunClustering()
+        public async Task RunClustering()
         {
             Results = await Task.Run(() => _algorithm.Run(_pointCloud, _tokenSource.Token, _handPickedInitialCenters));
             ClusteringFinished?.Invoke(this, EventArgs.Empty);

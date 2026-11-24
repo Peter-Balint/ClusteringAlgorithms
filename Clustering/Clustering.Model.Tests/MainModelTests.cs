@@ -114,7 +114,7 @@ public class MainModelTests
         var progress = new List<int>();
         model.StepFinished += (_, step) => progress.Add(step);
         model.ClusteringFinished += (_, _) => completion.TrySetResult();
-        model.RunClustering();
+        _ = model.RunClustering();
         await completion.Task.WaitAsync(TimeSpan.FromSeconds(10));
         Assert.True(model.ResultsAvailable);
         Assert.Equal(3, model.Results!.GetStepCount());

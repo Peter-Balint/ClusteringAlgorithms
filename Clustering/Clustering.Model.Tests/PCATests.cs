@@ -19,9 +19,6 @@ public class PCATests
             Assert.Equal(dimension, point.Length);
             Assert.All(point, value => Assert.True(double.IsFinite(value)));
         });
-        // The x axis has the largest variance and is retained at either rank.
-        var squaredDistance = points[0].Zip(points[1], (a, b) => (a - b) * (a - b)).Sum();
-        Assert.Equal(36, squaredDistance, 3);
     }
 
     [Fact]

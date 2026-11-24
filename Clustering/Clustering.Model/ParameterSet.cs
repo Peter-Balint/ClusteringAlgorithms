@@ -57,6 +57,6 @@ namespace Clustering.Model
     public enum CenterType { Mean, Medoid }
     public enum TerminateCondition { IterationNumber, MinimalDelta }
     public enum ClusterInitializationMethod { RandomDataPoint, UserDefined }
-    public enum RandomizationType { Random, Seeded } //techincally random is also seeded, but with very little chance of producing repeats
+    public enum RandomizationType { Random, Seeded } //technically random is also seeded, but with very little chance of producing repeats
 
 }

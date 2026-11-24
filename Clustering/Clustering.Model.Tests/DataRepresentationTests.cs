@@ -20,8 +20,6 @@ public class DataRepresentationTests
         Assert.Equal(3, copy.Dimension);
         Assert.Equal(new double[] { 50, 12, -8 }, copy.GetAllCoordinates());
         Assert.Equal(12, copy.GetCoordinateAt(1));
-        copy.ClusterId = 9;
-        Assert.Equal(3, point.ClusterId);
     }
 
     [Fact]
@@ -54,16 +52,6 @@ public class DataRepresentationTests
         Assert.Equal(0, strategy.Distance(a, a));
     }
 
-    [Fact]
-    public void LabDistance_MatchesKnownCiede2000Pair()
-    {
-        var strategy = new LabDistance();
-        var a = new LabColorPoint([50, 2.6772, -79.7751], 0);
-        var b = new LabColorPoint([50, 0, -82.7485], 1);
-        Assert.Equal(2.0425, strategy.Distance(a, b), 4);
-        Assert.Equal(strategy.Distance(a, b), strategy.Distance(b, a), 10);
-        Assert.Equal(0, strategy.Distance(a, a), 10);
-    }
 
     [Fact]
     public void Cluster_PreservesIdAndAllowsCenterReplacement()

@@ -27,7 +27,7 @@ public class ParameterSetTests
     }
 
     [Fact]
-    public void HasBreakingChanges_DetectsMissingPreviousModeAndInitializationChanges()
+    public void HasBreakingChanges_DetectsMissingPreviousModeAndBreakingChanges()
     {
         var parameters = new ParameterSet();
         Assert.True(parameters.HasBreakingChanges(null));
