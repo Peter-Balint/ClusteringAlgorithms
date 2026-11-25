@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace Clustering.WPF.ViewModel
 {
@@ -18,6 +19,9 @@ namespace Clustering.WPF.ViewModel
         protected int _baseDiameter = 30;
 
         protected double _zoomFactor = 1;
+
+        public Matrix WorldToCanvas => new Matrix(_zoomFactor, 0, 0, _zoomFactor,
+            -_offsetX * _zoomFactor, -_offsetY * _zoomFactor);
 
         public ICommand? CanvasClickedCommand { get; protected set; }
         public ICommand? MouseMoveCommand { get; protected set; }
@@ -45,6 +49,7 @@ namespace Clustering.WPF.ViewModel
             double offsetIncrementY = currentLocation.Y - _dragStartY;
             _offsetX -= offsetIncrementX;
             _offsetY -= offsetIncrementY;
+            OnPropertyChanged(nameof(WorldToCanvas));
             ScalePoints();
             _dragStartX = currentLocation.X;
             _dragStartY = currentLocation.Y;
@@ -58,18 +63,26 @@ namespace Clustering.WPF.ViewModel
 
         protected void OnCanvasScrolling(MouseWheelEventArgs? m)
         {
-            if (m is null) return;
+            if (m?.OriginalSource is not Visual source) return;
 
-            if (m.Delta > 0 && _zoomFactor <= 2.9)
+            // The wheel event can originate on a shape inside the canvas.
+            DependencyObject? element = source;
+            while (element != null && element is not Canvas)
             {
-                _zoomFactor += 0.1;
-                ScalePoints();
+                element = VisualTreeHelper.GetParent(element);
             }
-            else if (m.Delta < 0 && _zoomFactor >= 0.2)
-            {
-                _zoomFactor -= 0.1;
-                ScalePoints();
-            }
+            if (element is not Canvas canvas) return;
+
+            double nextZoom = Math.Clamp(Math.Round(_zoomFactor + 0.1 * Math.Sign(m.Delta), 1), 0.1, 3.0);
+            if (nextZoom == _zoomFactor) return;
+
+            // Keep offset + canvasCenter / zoom constant in each dimension.
+            double inverseZoomChange = 1 / _zoomFactor - 1 / nextZoom;
+            _offsetX += canvas.ActualWidth / 2 * inverseZoomChange;
+            _offsetY += canvas.ActualHeight / 2 * inverseZoomChange;
+            _zoomFactor = nextZoom;
+            OnPropertyChanged(nameof(WorldToCanvas));
+            ScalePoints();
         }
 
         protected abstract void ScalePoints();

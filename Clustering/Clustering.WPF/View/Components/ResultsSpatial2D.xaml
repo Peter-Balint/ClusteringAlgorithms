@@ -35,7 +35,7 @@
                 </ItemsControl.Resources>
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <Canvas Background="PaleGoldenrod" ClipToBounds="True">
+                        <local:SpatialGridCanvas WorldToCanvas="{Binding WorldToCanvas}" Background="PaleGoldenrod" ClipToBounds="True">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="MouseLeftButtonDown">
                                     <i:InvokeCommandAction Command="{Binding CanvasClickedCommand}" PassEventArgsToCommand="True"/>
@@ -50,7 +50,7 @@
                                     <i:InvokeCommandAction Command="{Binding ZoomCommand}" PassEventArgsToCommand="True"/>
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
-                        </Canvas>
+                        </local:SpatialGridCanvas>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemContainerStyle>
