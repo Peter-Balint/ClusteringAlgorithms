@@ -22,7 +22,7 @@ namespace Clustering.WPF.ViewModel
             _mainModel = model;
             _mainModel.StepFinished += OnStepFinished;
 
-            if (_mainModel.ResultsAvailable)
+            if (_mainModel.NewResultsAvailable)
             {
                 OnClusteringFinished(_mainModel, EventArgs.Empty);
             }

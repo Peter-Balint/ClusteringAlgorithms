@@ -16,7 +16,7 @@ namespace Clustering.WPF.ViewModel
         private ImageHandler _imageHandler => _model.ImageHandler;
 
         private ImageViewModel[] _images;
-        public BitmapSource CurrentImage => _images[CurrentStep].Source;
+        public BitmapSource? CurrentImage => _images is not null ? _images[CurrentStep].Source : null;
 
         public bool ResultsAvailable => _model.ResultsAvailable;
 
@@ -42,24 +42,26 @@ namespace Clustering.WPF.ViewModel
         {
             _model = model;
 
-            //conversion logic might get moved to the model layer later
             IColorConverter<LabColor, RGBColor> converter = new ConverterBuilder().FromLab().ToRGB().Build();
 
-            int stepCount = _model.Results!.GetStepCount();
-            _images = new ImageViewModel[stepCount];
-
-            (IDataPoint[] pointsAtZero, _) = _model.Results.GetStepAt(0);
-            _images[0] = new ImageViewModel(_imageHandler.ImageSource!);
-            for (int i = 1; i < stepCount; i++)
+            if(_model.Results is not null)
             {
-                (IDataPoint[] points, Cluster[] clusters) = _model.Results.GetStepAt(i);
-                _images[i] = new ImageViewModel(_imageHandler.ImageWidth, _imageHandler.ImageHeight, converter, points, clusters);
-            }
+                int stepCount = _model.Results.GetStepCount();
+                _images = new ImageViewModel[stepCount];
 
-            StepBackCommand = new RelayCommand(() => GoToStep(CurrentStep - 1));
-            StepForwardsCommand = new RelayCommand(() => GoToStep(CurrentStep + 1));
-            SaveImageCommand = new RelayCommand(SaveCurrentImage);
-            SaveImageSequenceCommand = new RelayCommand(SaveImageSequence);
+                (IDataPoint[] pointsAtZero, _) = _model.Results.GetStepAt(0);
+                _images[0] = new ImageViewModel(_imageHandler.ImageSource!);
+                for (int i = 1; i < stepCount; i++)
+                {
+                    (IDataPoint[] points, Cluster[] clusters) = _model.Results.GetStepAt(i);
+                    _images[i] = new ImageViewModel(_imageHandler.ImageWidth, _imageHandler.ImageHeight, converter, points, clusters);
+                }
+
+                StepBackCommand = new RelayCommand(() => GoToStep(CurrentStep - 1));
+                StepForwardsCommand = new RelayCommand(() => GoToStep(CurrentStep + 1));
+                SaveImageCommand = new RelayCommand(SaveCurrentImage);
+                SaveImageSequenceCommand = new RelayCommand(SaveImageSequence);
+            }
         }
 
         private void GoToStep(int stepIndex)

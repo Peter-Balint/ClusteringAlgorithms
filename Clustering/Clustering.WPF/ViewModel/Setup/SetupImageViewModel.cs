@@ -14,7 +14,7 @@ namespace Clustering.WPF.ViewModel
         private ImageHandler _imageHandler => _mainModel.ImageHandler;
         private INavigationService _progressNavigationService;
 
-        private bool _isImageLoaded = false;
+        private bool _isImageLoaded;
         public bool IsRunnable => _mainModel.IsRunnable && _isImageLoaded;
 
         public BitmapSource? Image
@@ -34,6 +34,8 @@ namespace Clustering.WPF.ViewModel
 
             LoadImageCommand = new RelayCommand(OpenImageDialog);
             RunCommand = new RelayCommand(RunClustering);
+
+            _isImageLoaded = _mainModel.ImageHandler.ImageSource is not null;
         }
 
         private void OpenImageDialog()
@@ -50,6 +52,7 @@ namespace Clustering.WPF.ViewModel
                 _mainModel.LoadImage(dialog.FileName);
                 _isImageLoaded = true;
                 OnPropertyChanged(nameof(IsRunnable));
+                _mainModel.ClearResults();
             }
         }
 

@@ -18,6 +18,7 @@ namespace Clustering.Model
         public ParameterSet? PreviousParameterSet { get; set; }
         public StepSequence? Results { get; private set; }
         public bool ResultsAvailable => Results != null;
+        public bool NewResultsAvailable { get; private set; } = false;
         public bool IsRunnable => ParameterSet.InitialClusterNumber != 0 && _pointCloud.PointCount > ParameterSet.InitialClusterNumber
             && (ParameterSet.ClusterInitializationMethod == ClusterInitializationMethod.RandomDataPoint || _handPickedInitialCenters.Count >= ParameterSet.InitialClusterNumber);
 
@@ -161,7 +162,9 @@ namespace Clustering.Model
         /// </summary>
         public async Task RunClustering()
         {
+            NewResultsAvailable = false;
             Results = await Task.Run(() => _algorithm.Run(_pointCloud, _tokenSource.Token, _handPickedInitialCenters));
+            NewResultsAvailable = true;
             ClusteringFinished?.Invoke(this, EventArgs.Empty);
         }
 
@@ -180,9 +183,17 @@ namespace Clustering.Model
         /// </summary>
         public void LoadImage(string filePath)
         {
+            _pointCloud.Reset();
             ImageHandler.LoadImage(filePath, _pointCloud);
         }
 
+        /// <summary>
+        /// Clears the currently available results
+        /// </summary>
+        public void ClearResults()
+        {
+            Results = null;
+        }
     }
 
 

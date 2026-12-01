@@ -65,5 +65,14 @@ namespace Clustering.Model
                 }
             }
         }
+
+        /// <summary>
+        /// Resets the state of ImageHandler
+        /// </summary>
+        public void Reset()
+        {
+            ImageSource = null;
+            ImageHeight = ImageWidth = 0;
+        }
     }
 }
