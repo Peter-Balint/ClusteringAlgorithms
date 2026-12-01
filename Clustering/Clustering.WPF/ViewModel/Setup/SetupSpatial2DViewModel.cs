@@ -251,5 +251,12 @@ namespace Clustering.WPF.ViewModel
             _ = _mainModel.RunClustering();
             _progressNavigationService.Navigate();
         }
+
+        public override void Dispose()
+        {
+            _mainModel.PointCreated -= OnPointCreated;
+            _mainModel.PointsCreated -= OnPointsCreated;
+            _mainModel.CenterCreated -= OnCenterCreated;
+        } 
     }
 }

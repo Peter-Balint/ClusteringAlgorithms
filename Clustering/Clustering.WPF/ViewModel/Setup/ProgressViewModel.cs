@@ -39,13 +39,19 @@ namespace Clustering.WPF.ViewModel
 
         private void OnStepFinished(object? sender, int finishedStep)
         {
-            _currentStep = finishedStep + 1;
+            _currentStep = finishedStep;
             OnPropertyChanged(nameof(StepText));
         }
         private void OnClusteringFinished(object? sender, EventArgs e)
         {
             IsFinished = true;
             OnPropertyChanged(nameof(IsFinished));
+        }
+
+        public override void Dispose()
+        {
+            _mainModel.StepFinished -= OnStepFinished;
+            _mainModel.ClusteringFinished -= OnClusteringFinished;
         }
     }
 }

@@ -94,6 +94,7 @@ namespace Clustering.Model
                 _pointCloud.AddPoint(point);
             }
             PointsCreated?.Invoke(this, _pointCloud.GetAllPoints().ToArray());
+            _handPickedInitialCenters.Clear();
         }
 
         /// <summary>
@@ -103,7 +104,6 @@ namespace Clustering.Model
         public void NewPointSetFromHigherDimension(double[][] pointCoordinates, int toDim)
         {
             PCA.ReduceDimension(pointCoordinates, toDim);
-            _pointCloud.Reset();
             NewPointSet(pointCoordinates);
         }
 

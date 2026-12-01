@@ -25,8 +25,8 @@ namespace Clustering.WPF.ViewModel
             _mainModel = model;
             _progressNavigationService = progressNavigationService;
 
-            _mainModel.PointCreated += OnPointCreated;
-            _mainModel.PointsCreated += OnPointsCreated;
+            _mainModel.PointCreated -= OnPointCreated;
+            _mainModel.PointsCreated -= OnPointsCreated;
 
             RunCommand = new RelayCommand(RunClustering);
         }
@@ -82,5 +82,10 @@ namespace Clustering.WPF.ViewModel
             _progressNavigationService.Navigate();
         }
 
+        public override void Dispose()
+        {
+            _mainModel.PointCreated -= OnPointCreated;
+            _mainModel.PointsCreated -= OnPointsCreated;
+        }
     }
 }

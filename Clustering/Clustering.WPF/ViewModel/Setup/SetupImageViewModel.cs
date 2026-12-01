@@ -66,5 +66,10 @@ namespace Clustering.WPF.ViewModel
             _ = _mainModel.RunClustering();
             _progressNavigationService.Navigate();
         }
+
+        public override void Dispose()
+        {
+            _imageHandler.InitialImageLoaded -= OnInitialImageLoaded;
+        }
     }
 }

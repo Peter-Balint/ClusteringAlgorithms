@@ -127,7 +127,7 @@ namespace Clustering.Model.Algorithm
             {
                 case TerminateCondition.IterationNumber:
                     {
-                        return pastSteps.GetStepCount() == _parameters.IterationNumber;
+                        return pastSteps.GetStepCount() == _parameters.IterationNumber+1;
                     }
                 case TerminateCondition.MinimalDelta:
                     {
